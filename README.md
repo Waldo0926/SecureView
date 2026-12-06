@@ -16,7 +16,7 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8.4-4479a1?logo=mysql&logoColor=white)
 [![Tests](https://github.com/Waldo0926/SecureView/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Waldo0926/SecureView/actions/workflows/tests.yml)
 
-**Synced with the team repository on 30 October 2026 (team commit `051cc8e`).**
+**Synced with the team repository on 6 December 2026 (team commit `48dd36f`).**
 
 ## Overview
 

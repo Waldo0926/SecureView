@@ -21,7 +21,7 @@ concurrency:
 jobs:
   backend:
     name: backend
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: backend
@@ -91,7 +91,7 @@ jobs:
 
   frontend:
     name: frontend
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend
@@ -141,7 +141,7 @@ jobs:
 
   mysql-gate:
     name: mysql-gate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: backend
@@ -182,7 +182,10 @@ jobs:
         run: uv pip install --python .venv/bin/python -r requirements.txt -r requirements-dev.txt
 
       - name: Install MySQL client tools
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mysql-client
+        run: |
+          if ! command -v mysql >/dev/null 2>&1 || ! command -v mysqldump >/dev/null 2>&1 || ! command -v mysqladmin >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends mysql-client
+          fi
 
       # The root password is fixed because this MySQL instance exists only for the job and is
       # destroyed with it. The runtime and backup account passwords are generated per run.
