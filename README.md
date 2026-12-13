@@ -162,7 +162,7 @@ Results from the CI run on 13 October 2026:
 
 - **718 backend unit tests** pass (81.8% coverage).
 - The full backend suite against real MySQL 8.4 has **786 tests**, 0 skipped, at **86.6% coverage**.
-- **899 frontend tests** pass, and the frontend live suites against a real backend run **977 tests** with 0 skipped.
+- **899 frontend tests (901 in current CI)** pass, and the frontend live suites against a real backend run **977 tests** with 0 skipped.
 - **57 Playwright browser tests**.
 - Live end-to-end tests cover verification-code registration, session refresh and replay rejection, account unlock, all six ciphers, upload/download, sharing/revocation, audit visibility, role denial and account deletion.
 - Playwright drives the real browser through registration, upload, unlock, download, byte-for-byte comparison, sharing, revocation and logout.
