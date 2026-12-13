@@ -32,14 +32,14 @@ SecureView runs in production at **[https://secureview.tech](https://secureview.
 |---|---|
 | **What** | Web app for storing and sharing files that are encrypted in the browser |
 | **Team** | Four students, Final Year Project (FIT3161/FIT3162, team MCS21) |
-| **My part** | Authored 187 of the team's 212 merged PRs: testing and CI, security features, deployment and operations |
+| **My part** | Authored 190 of the team's 220 merged PRs: testing and CI, security features, deployment and operations |
 | **Stack** | Vue 3 + TypeScript, FastAPI, MySQL 8.4, Nginx, Docker, GitHub Actions |
-| **Tests** | 718 backend unit tests, 786-test MySQL suite at 86.6% coverage, 899 frontend tests, 977 live frontend tests, 57 browser tests |
+| **Tests** | 718 backend unit tests, 786-test MySQL suite at 86.6% coverage, 901 frontend tests, 977 live frontend tests, 57 browser tests |
 | **Load test** | 22,264 operations with 0 integrity failures; fixed a 100-user bug that took upload failures from up to 78% to 0% |
 
 ## My Contributions
 
-As of **30 October 2026**, I authored **187 of the project's 212 merged pull requests** (**195 authored PRs** in total) and opened **29 issues**. Every PR merged after 6 October is mine, apart from four Dependabot updates.
+As of **14 December 2026**, I authored **190 of the project's 220 merged pull requests** (**198 authored PRs** in total) and opened **29 issues**. Every PR merged after 6 October is mine, apart from nine Dependabot updates.
 
 ### Testing and quality engineering
 
