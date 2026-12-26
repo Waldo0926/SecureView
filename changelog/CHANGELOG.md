@@ -18,6 +18,11 @@ existing [`work-packages/`](work-packages/) files are read-only historical archi
 
 ## [Unreleased] / [未发布]
 
+### vite and axios security advisories / vite 和 axios 安全公告
+
+- Update `vite` from 8.3.5 to 8.3.8 for GHSA-p4f5-76q4-ffq7 (critical, the dev server can run remote code when it is open to the network) and `axios` from 1.21.0 to 1.22.0 for GHSA-26pv-57r2-4g6r (moderate). `npm audit` failed on both, so the frontend check was red on every pull request. The vite problem is in the dev server only, but `npm run dev` listens on `0.0.0.0`, so update before running it on a shared network.
+- 将 `vite` 从 8.3.5 更新到 8.3.8（GHSA-p4f5-76q4-ffq7，严重，开发服务器对外开放时可被远程执行代码），将 `axios` 从 1.21.0 更新到 1.22.0（GHSA-26pv-57r2-4g6r，中等）。`npm audit` 因为这两个公告不通过，所有 PR 的前端检查都是红的。vite 的问题只在开发服务器，但 `npm run dev` 监听 `0.0.0.0`，在公共网络里运行前请先更新。
+
 ### Redirect transport dependency advisory / 重定向传输依赖安全公告
 
 - Refresh the locked transitive `follow-redirects` dependency from 1.16.1 to 1.16.2 for GHSA-mrwp-f3q8-3g9p. Add a loopback-only check that custom sensitive headers are stripped from cross-origin redirects for both ordinary and cross-realm arrays. This is a dependency hygiene fix; the upstream advisory does not establish that Axios or this browser application is exploitable.
