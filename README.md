@@ -34,7 +34,7 @@ SecureView runs in production at **[https://secureview.tech](https://secureview.
 | **Team** | Four students, Final Year Project (FIT3161/FIT3162, team MCS21) |
 | **My part** | Authored 190 of the team's 220 merged PRs: testing and CI, security features, deployment and operations |
 | **Stack** | Vue 3 + TypeScript, FastAPI, MySQL 8.4, Nginx, Docker, GitHub Actions |
-| **Tests** | 718 backend unit tests, 786-test MySQL suite at 86.6% coverage, 901 frontend tests, 977 live frontend tests, 57 browser tests |
+| **Tests** | 725 backend unit tests, 793-test MySQL suite at 87% coverage, 901 frontend tests, 977 live frontend tests (Oct 13 staging run), 57 browser tests |
 | **Load test** | 22,264 operations with 0 integrity failures; fixed a 100-user bug that took upload failures from up to 78% to 0% |
 
 ## My Contributions
@@ -158,12 +158,12 @@ SecureView is a **university team project** running in production. Its security 
 
 ### Automated suites
 
-Results from the CI run on 13 October 2026:
+Results from the latest GitHub Actions CI run on `main` (December 2026) and the full staging live/browser run on 13 October 2026:
 
-- **718 backend unit tests** pass (81.8% coverage).
-- The full backend suite against real MySQL 8.4 has **786 tests**, 0 skipped, at **86.6% coverage**.
-- **899 frontend tests (901 in current CI)** pass, and the frontend live suites against a real backend run **977 tests** with 0 skipped.
-- **57 Playwright browser tests**.
+- **725 backend unit tests** pass (82% coverage).
+- The full backend suite against real MySQL 8.4 has **793 tests**, 0 skipped, at **87% coverage**.
+- **901 frontend tests** pass (77.4% statements), and the frontend live suites against a real backend ran **977 tests** with 0 skipped (Oct 13 staging run).
+- **57 Playwright browser tests** (Oct 13 staging run).
 - Live end-to-end tests cover verification-code registration, session refresh and replay rejection, account unlock, all six ciphers, upload/download, sharing/revocation, audit visibility, role denial and account deletion.
 - Playwright drives the real browser through registration, upload, unlock, download, byte-for-byte comparison, sharing, revocation and logout.
 - Concurrency tests target session limits, audit chaining, key rewraps, duplicate shares and recovery races.
