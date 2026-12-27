@@ -4,15 +4,15 @@ This document is a short summary. The full results, raw load-test output, server
 
 ## Latest CI results
 
-From the CI run on 13 October 2026:
+From the latest GitHub Actions CI run on `main` (December 2026) and the full staging live/browser run on 13 October 2026:
 
 | Job | Result | Coverage |
 |---|---|---|
-| Backend unit tests | 718 passed | 81.8% |
-| Full backend suite on MySQL 8.4 | 786 passed, 0 skipped | 86.6% |
-| Frontend tests | 899 passed | 77.4% statements |
-| Frontend live suites (real backend) | 977 passed, 0 skipped | 79.7% statements |
-| Playwright browser tests | 57 | |
+| Backend unit tests | 725 passed | 82% |
+| Full backend suite on MySQL 8.4 | 793 passed, 0 skipped | 87% |
+| Frontend tests | 901 passed (78 live skipped) | 77.4% statements |
+| Frontend live suites (real backend, Oct 13 staging run) | 977 passed, 0 skipped | 79.7% statements |
+| Playwright browser tests (Oct 13 staging run) | 57 | |
 
 ## Test layers
 

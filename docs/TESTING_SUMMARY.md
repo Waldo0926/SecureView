@@ -3,22 +3,25 @@
 English | [简体中文](TESTING_SUMMARY.zh-CN.md)
 
 One page with every number about how SecureView is tested, so the report, the slides and the
-README can quote the same figures. Numbers are from the CI run on `main` at `1b1bcce` (PR #240,
-2026-10-13) and the load test of 2026-10-09. Where a number changes, change it here first.
+README can quote the same figures. `backend`, `mysql-gate` and `frontend` numbers are from the
+latest GitHub Actions CI run on `main` (December 2026, synced up to `48dd36f`); `e2e-live` and
+`tamper-drill` numbers are from the staging VPS CI run on `main` at `1b1bcce` (PR #240,
+2026-10-13), and the load test is from 2026-10-09. Where a number changes, change it here first.
 
 ## Automated tests (every pull request and every push to `main`)
 
-CI runs on three self-hosted runners on the staging VPS (deployment/ci-runner).
-A pull request cannot deploy, and `main` only deploys after all of these pass
+CI runs `backend`, `mysql-gate` and `frontend` on GitHub-hosted runners in this repository (and
+all five jobs including `e2e-live` and `tamper-drill` on the staging VPS runners in the team
+repository). A pull request cannot deploy, and `main` only deploys after all of these pass
 ([AUTOMATIC_DEPLOYMENT.md](AUTOMATIC_DEPLOYMENT.md#the-ci-gate)).
 
-| Job | What it runs | Result on `1b1bcce` | Coverage |
+| Job | What it runs | Latest result | Coverage |
 | --- | --- | --- | --- |
-| `backend` | Backend unit and API tests, no database; ruff lint and format | 718 passed | 81.84 % (gate 78 %) |
-| `mysql-gate` | The full backend suite against a real MySQL 8.4 over TLS, the runtime grant checks, the MySQL release gate (fresh install, migrations, read-only verification) and the encrypted backup and restore drill | 786 passed, 0 skipped; release gate and restore drill passed | 86.64 % (gate 82 %) |
-| `frontend` | Vue type check, vitest unit tests, production build, `npm audit` | 899 passed, 78 skipped | 77.36 % statements |
-| `e2e-live` | Every frontend suite against a disposable API and MySQL, including the 78 above; then Playwright in Chromium through the built pages | 977 passed, 0 skipped; 57 browser tests passed | 79.72 % statements |
-| `tamper-drill` | An isolated attacker container changes stored ciphertext and the database; the app must report MODIFIED or MISSING and refuse the download | Passed | |
+| `backend` | Backend unit and API tests, no database; ruff lint and format | 725 passed (68 deselected) | 82% (gate 78%) |
+| `mysql-gate` | The full backend suite against a real MySQL 8.4 over TLS, the runtime grant checks, the MySQL release gate (fresh install, migrations, read-only verification) and the encrypted backup and restore drill | 793 passed, 0 skipped; release gate and restore drill passed | 87% (gate 82%) |
+| `frontend` | Vue type check, vitest unit tests, production build, `npm audit` | 901 passed, 78 skipped | 77.36% statements |
+| `e2e-live` | Every frontend suite against a disposable API and MySQL, including the 78 above; then Playwright in Chromium through the built pages (staging run `1b1bcce`, 2026-10-13) | 977 passed, 0 skipped; 57 browser tests passed | 79.72% statements |
+| `tamper-drill` | An isolated attacker container changes stored ciphertext and the database; the app must report MODIFIED or MISSING and refuse the download (staging run `1b1bcce`, 2026-10-13) | Passed | |
 
 "0 skipped" is enforced, not hoped for: `check_no_skips.py` fails the job if any test in those
 JUnit reports was skipped, so a missing database or environment variable cannot turn into a green run.

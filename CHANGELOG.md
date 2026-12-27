@@ -2,6 +2,14 @@
 
 This is a short list of the main milestones. The full engineering changelog is in [changelog/CHANGELOG.md](changelog/CHANGELOG.md).
 
+## 2026-12-06
+
+### Synced with the team repository up to `48dd36f` (PR #8)
+
+- Refreshed the locked transitive `follow-redirects` dependency from `1.16.1` to `1.16.2` for GHSA-mrwp-f3q8-3g9p.
+- Added loopback-only regression tests in `frontend/src/api/redirect-credentials.test.ts` verifying that sensitive headers are stripped on cross-origin redirects for both ordinary and cross-realm arrays.
+- Synced backend/frontend dependency pins, CI workflow updates (`.github/workflows/tests.yml`, `ci/ci.yml`), and presentation reflection/talking-point updates.
+
 ## 2026-10-30
 
 ### Synced with the team repository up to `051cc8e`
